@@ -86,7 +86,9 @@ Diagrams are HTML and CSS, not images, so their text is real, selectable and rea
 
 ### Command menu: `components/command/`
 
-`CommandMenuHost` is mounted once in the root layout. It listens for ⌘K / Ctrl+K and for a custom event (`OPEN_PALETTE_EVENT` in `lib/palette.ts`) that `PaletteButton` dispatches. `CommandMenu` itself (cmdk inside a Radix Dialog) is loaded with `next/dynamic` and `ssr: false`, so those libraries only download the first time it opens. A counter used as the component `key` resets the query on every open. Commands: go to each case study, copy email, download resume, GitHub, LinkedIn, toggle theme. Case study links come from `caseLinks`, so a new project appears automatically.
+`CommandMenuHost` is mounted once in the root layout. It listens for ⌘K / Ctrl+K and for a custom event (`OPEN_PALETTE_EVENT` in `lib/palette.ts`) that `PaletteButton` dispatches. `CommandMenu` itself (cmdk inside a Radix Dialog) is loaded with `next/dynamic` and `ssr: false`, so those libraries only download the first time it opens. A counter used as the component `key` resets the query on every open. Commands: go to each case study, copy email, view resume, download resume, GitHub, LinkedIn, toggle theme. Case study links come from `caseLinks`, so a new project appears automatically.
+
+`ResumeHost` works the same way: it is mounted once in the root layout and listens for `OPEN_RESUME_EVENT` (`lib/resume.ts`), which `ResumeLink` (hero and footer) and the "View resume" command dispatch. `ResumeDialog` (Radix Dialog) loads on first open and shows `public/resume-preview.webp` with Download PDF and Open ↗. `ResumeLink` is a real link to `/resume.pdf`, so it works without JavaScript and modifier-clicks open the PDF. Regenerate the image with `node scripts/resume-preview.mjs` whenever the PDF changes.
 
 ### Selected-work rows: `components/home/ProjectRow.tsx`
 

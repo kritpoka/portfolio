@@ -3,13 +3,14 @@ import CopyEmailButton from "@/components/CopyEmailButton";
 import MediaSlot from "@/components/MediaSlot";
 import ThemeToggle from "@/components/ThemeToggle";
 import TrackedLink from "@/components/TrackedLink";
+import ResumeLink from "@/components/resume/ResumeLink";
 import { SmartDormWorkflowPreview } from "@/components/diagrams/SmartDormWorkflow";
 import PaletteButton from "@/components/command/PaletteButton";
 import ProjectRow from "@/components/home/ProjectRow";
 import { reveal } from "@/components/reveal";
 import BuildIntro from "@/components/build-intro/BuildIntro";
 import { experience, howIWork, moreProjects, recognition, selectedWork } from "@/content/home";
-import { BUILD_DATE, DEFAULT_DESCRIPTION, EMAIL, LINKS, NAME, RESUME_PATH, SITE_URL } from "@/lib/site";
+import { BUILD_DATE, DEFAULT_DESCRIPTION, EMAIL, LINKS, NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -77,14 +78,12 @@ export default function Home() {
             Final-year Computer Science, <a href={LINKS.ku}>Kasetsart University</a> · Bangkok
           </p>
           <nav {...reveal(4)} data-build="6" aria-label="Contact and profiles" className="mt-8 flex flex-wrap items-center gap-2">
-            <TrackedLink
-              href={RESUME_PATH}
-              download="Krit-Poka-Resume.pdf"
-              event={{ name: "Resume click", location: "hero" }}
+            <ResumeLink
+              location="hero"
               className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-ink px-4 text-[15px] font-medium text-paper no-underline"
             >
               Resume <span className="font-mono text-[11px] leading-none font-normal opacity-75">PDF</span>
-            </TrackedLink>
+            </ResumeLink>
             <a href={LINKS.github} className="btn text-[15px]">
               GitHub {external}
             </a>
@@ -215,9 +214,9 @@ export default function Home() {
             />
           </div>
           <nav aria-label="Elsewhere" className="flex flex-wrap gap-x-5">
-            <TrackedLink href={RESUME_PATH} event={{ name: "Resume click", location: "footer" }} className="link-mono">
+            <ResumeLink location="footer" className="link-mono">
               Resume
-            </TrackedLink>
+            </ResumeLink>
             <a href={LINKS.github} className="link-mono">
               GitHub ↗
             </a>

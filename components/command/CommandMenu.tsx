@@ -7,7 +7,8 @@ import { useState } from "react";
 import { copyEmail } from "@/components/CopyEmailButton";
 import { trackEvent } from "@/lib/analytics";
 import type { PaletteCase } from "@/lib/palette";
-import { EMAIL, LINKS, RESUME_PATH } from "@/lib/site";
+import { openResume } from "@/lib/resume";
+import { EMAIL, LINKS, RESUME_FILENAME, RESUME_PATH } from "@/lib/site";
 import { toggleTheme } from "@/lib/theme";
 
 type Props = {
@@ -60,14 +61,24 @@ export default function CommandMenu({ open, onOpenChange, cases, onToast }: Prop
       },
     },
     {
+      label: "View resume",
+      hint: "Preview",
+      icon: "□",
+      run: () => {
+        trackEvent({ name: "Resume click", location: "command-menu" });
+        close();
+        openResume("command-menu");
+      },
+    },
+    {
       label: "Download resume",
       hint: "PDF",
       icon: "↓",
       run: () => {
-        trackEvent({ name: "Resume click", location: "command-menu" });
+        trackEvent({ name: "Resume download", location: "command-menu" });
         const a = document.createElement("a");
         a.href = RESUME_PATH;
-        a.download = "Krit-Poka-Resume.pdf";
+        a.download = RESUME_FILENAME;
         a.click();
         close();
         onToast("Resume downloading");

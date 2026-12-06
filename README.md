@@ -30,7 +30,7 @@ Personal site of Krit Poka, a software engineer who designs: Flutter, Next.js, a
 | [cmdk](https://cmdk.paco.me) + Radix Dialog | The command menu, with focus handling and keyboard navigation built in. |
 | `next/font` (IBM Plex Sans and Mono, Instrument Serif) | Self-hosted fonts with metric-matched fallbacks, so text doesn't shift. |
 | `sharp` | The image script (`scripts/optimize-images.mjs`): resize, crop, blur, WebP. |
-| Vercel + `@vercel/analytics` | Hosting, and four custom events (resume click, email copy, email click, case study open). |
+| Vercel + `@vercel/analytics` | Hosting, and five custom events (resume preview, resume download, email copy, email click, case study open). |
 
 ## Quick start
 
@@ -72,7 +72,7 @@ lib/
   theme.ts, fonts*.ts, analytics.ts, palette.ts, types.ts
 mdx-components.tsx      registers every component MDX files can use
 scripts/optimize-images.mjs   image pipeline
-public/                 resume.pdf and optimized work images
+public/                 resume.pdf, its preview image and optimized work images
 docs/                   ARCHITECTURE.md and screenshots
 ```
 

@@ -105,8 +105,9 @@ All template components are registered in `mdx-components.tsx`, so MDX files nee
 - **⌘K / Ctrl+K command menu:**
   - Code: `components/command/`.
   - Built with cmdk and the Radix dialog, lazy-loaded on first open.
-  - Commands: go to each case study, copy email, download resume, GitHub, LinkedIn, toggle theme.
+  - Commands: go to each case study, copy email, view resume, download resume, GitHub, LinkedIn, toggle theme.
+- **Resume preview** (`components/resume/`): every Resume link opens a lazy-loaded dialog with the page as an image (`public/resume-preview.webp`), plus Download PDF and Open ↗. ⌘/Ctrl-click still opens the PDF. When `public/resume.pdf` changes, check it has no phone or GPA, then run `node scripts/resume-preview.mjs` (needs `pdftoppm`).
 - **Selected-work rows:** a hover / focus preview at 1360px and up with a fine pointer. Below that, or on touch, they show a "Preview ▾" toggle.
 - **Copy email:** a button with a "Copied" toast and a live region.
 - **KU Campus Map:** the iframe to ku-map-beta.vercel.app is created only after "Load interactive map", with Skip and Unload controls. Three.js never loads on this site's own bundles.
-- **Analytics events** (`lib/analytics.ts`): `Resume click`, `Email copy`, `Email click`, `Case study open`.
+- **Analytics events** (`lib/analytics.ts`): `Resume click` (preview opened), `Resume download`, `Email copy`, `Email click`, `Case study open`.

@@ -3,6 +3,7 @@
 export const NAME = "Krit Poka";
 export const EMAIL = "kritpoka@gmail.com";
 export const RESUME_PATH = "/resume.pdf";
+export const RESUME_FILENAME = "Krit-Poka-Resume.pdf";
 
 export const LINKS = {
   github: "https://github.com/kritpoka",

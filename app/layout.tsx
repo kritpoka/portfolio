@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import CommandMenuHost from "@/components/command/CommandMenuHost";
+import ResumeHost from "@/components/resume/ResumeHost";
 import { plexMono, plexSans, plexSansItalic } from "@/lib/fonts";
 import { DEFAULT_DESCRIPTION, NAME, SITE_URL } from "@/lib/site";
 import { themeScript } from "@/lib/theme";
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         {children}
         <CommandMenuHost cases={caseLinks} />
+        <ResumeHost />
         <Analytics />
       </body>
     </html>
